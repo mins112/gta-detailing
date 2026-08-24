@@ -10,6 +10,9 @@ gsap.registerPlugin(ScrollTrigger);
  */
 export function useHieuUngCuon(phuThuoc: unknown[] = []) {
   useEffect(() => {
+    // Cho phép tắt hiệu ứng khi cần chụp/kiểm giao diện: thêm ?khongHieuUng=1 vào địa chỉ
+    if (new URLSearchParams(window.location.search).has('khongHieuUng')) return;
+
     const ngucanh = gsap.context(() => {
       gsap.utils
         .toArray<HTMLElement>('.content-section > div, .content-section > h2, .content-section > p')
@@ -38,7 +41,27 @@ export function useHieuUngCuon(phuThuoc: unknown[] = []) {
       });
     });
 
-    return () => ngucanh.revert();
+    // Ảnh tải xong thì trang dài ra, phải đo lại vị trí — nếu không
+    // các khối phía dưới (nhất là chân trang) sẽ kẹt ở trạng thái ẩn.
+    const doLai = () => ScrollTrigger.refresh();
+    const hen = window.setTimeout(doLai, 300);
+    window.addEventListener('load', doLai);
+
+    const anhChuaTai = Array.from(document.images).filter((a) => !a.complete);
+    anhChuaTai.forEach((a) => {
+      a.addEventListener('load', doLai, { once: true });
+      a.addEventListener('error', doLai, { once: true });
+    });
+
+    return () => {
+      window.clearTimeout(hen);
+      window.removeEventListener('load', doLai);
+      anhChuaTai.forEach((a) => {
+        a.removeEventListener('load', doLai);
+        a.removeEventListener('error', doLai);
+      });
+      ngucanh.revert();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, phuThuoc);
 }
