@@ -1,0 +1,17 @@
+# Phụ thuộc
+node_modules/
+
+# Biến môi trường — KHÔNG commit
+.env
+.env.local
+*.local
+
+# Kết quả build
+dist/
+build/
+
+# Nhật ký & rác hệ thống
+*.log
+npm-debug.log*
+.DS_Store
+coverage/

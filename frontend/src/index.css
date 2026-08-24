@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+
+  --color-neon-pink: #ff00ff;
+  --color-asphalt: #1a1a1a;
+  --color-midnight: #000000;
+}
+
+@layer base {
+  body {
+    @apply bg-midnight text-white font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display uppercase tracking-tight;
+  }
+}
+
+@utility sharp-border {
+  @apply border-2 border-white;
+}
+
+@utility neon-btn {
+  @apply sharp-border px-8 py-3 font-display font-bold uppercase transition-all duration-200
+         hover:bg-neon-pink hover:border-neon-pink hover:text-midnight active:scale-95;
+}
+
+@utility comic-shadow {
+  box-shadow: 8px 8px 0px #000000;
+}
+
+@utility content-section {
+  @apply p-8 md:p-16 lg:p-24 border-b border-white/10;
+}

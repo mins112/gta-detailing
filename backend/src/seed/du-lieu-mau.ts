@@ -1,0 +1,121 @@
+/** Dữ liệu mẫu ban đầu — sửa thoải mái, sẽ thay bằng dữ liệu thật sau */
+
+export const DANH_MUC_MAU = [
+  {
+    ten: 'Phủ Ceramic',
+    slug: 'phu-ceramic',
+    moTa: 'Lớp phủ gốm bảo vệ sơn xe, chống bám bẩn và giữ độ bóng lâu dài.',
+    anh: 'https://images.unsplash.com/photo-1607860108855-64acf2078ed9?q=80&w=1600&auto=format&fit=crop',
+    thoiGian: '1 - 2 ngày',
+    giaTu: '5,000,000 VND',
+    thuTu: 1,
+  },
+  {
+    ten: 'Hiệu Chỉnh Sơn',
+    slug: 'hieu-chinh-son',
+    moTa: 'Đánh bóng bằng máy, xoá vết xước mạng nhện và oxy hoá trên bề mặt sơn.',
+    anh: 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?q=80&w=1600&auto=format&fit=crop',
+    thoiGian: '4 - 8 giờ',
+    giaTu: '2,500,000 VND',
+    thuTu: 2,
+  },
+  {
+    ten: 'Vệ Sinh Nội Thất',
+    slug: 've-sinh-noi-that',
+    moTa: 'Làm sạch sâu, khử mùi và phục hồi da, nỉ, nhựa trong khoang lái.',
+    anh: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1600&auto=format&fit=crop',
+    thoiGian: '3 - 5 giờ',
+    giaTu: '1,200,000 VND',
+    thuTu: 3,
+  },
+  {
+    ten: 'Dán Phim & PPF',
+    slug: 'dan-phim-ppf',
+    moTa: 'Phim cách nhiệt và phim bảo vệ sơn PPF chống trầy, tự lành vết xước nhẹ.',
+    anh: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600&auto=format&fit=crop',
+    thoiGian: '1 - 3 ngày',
+    giaTu: '8,000,000 VND',
+    thuTu: 4,
+  },
+];
+
+export const DICH_VU_MAU = [
+  {
+    slugDanhMuc: 'phu-ceramic',
+    tieuDe: 'Ceramic Toàn Thân 5 Năm',
+    slug: 'ceramic-toan-than-5-nam',
+    moTaNgan: 'Gói phủ ceramic cao cấp cho toàn bộ thân xe, bảo hành 5 năm độ bóng.',
+    noiDung:
+      '<p>Quy trình 3 bước: rửa khử khoáng — hiệu chỉnh sơn — phủ 2 lớp ceramic gốc SiO2.</p>' +
+      '<p>Xe được sấy trong phòng kín 12 giờ để lớp phủ đóng rắn hoàn toàn.</p>',
+    anh: 'https://images.unsplash.com/photo-1607860108855-64acf2078ed9?q=80&w=1600&auto=format&fit=crop',
+    thoiGian: '2 ngày',
+    baoHanh: '5 năm',
+    thuTu: 1,
+  },
+  {
+    slugDanhMuc: 'phu-ceramic',
+    tieuDe: 'Ceramic Mâm & Kính',
+    slug: 'ceramic-mam-va-kinh',
+    moTaNgan: 'Phủ ceramic riêng cho mâm xe và kính lái, chống bám bụi phanh và nước mưa.',
+    noiDung: '<p>Chống bám bụi phanh, dễ rửa, tăng tầm nhìn khi trời mưa.</p>',
+    anh: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?q=80&w=1600&auto=format&fit=crop',
+    thoiGian: '4 giờ',
+    baoHanh: '1 năm',
+    thuTu: 2,
+  },
+  {
+    slugDanhMuc: 'hieu-chinh-son',
+    tieuDe: 'Đánh Bóng Hiệu Chỉnh 1 Bước',
+    slug: 'danh-bong-hieu-chinh-1-buoc',
+    moTaNgan: 'Xoá 60-70% vết xước nhẹ, trả lại độ trong cho lớp sơn.',
+    noiDung: '<p>Phù hợp xe dưới 3 năm, sơn còn dày và ít xước sâu.</p>',
+    anh: 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?q=80&w=1600&auto=format&fit=crop',
+    thoiGian: '5 giờ',
+    baoHanh: 'GTA Standard',
+    thuTu: 1,
+  },
+  {
+    slugDanhMuc: 'hieu-chinh-son',
+    tieuDe: 'Hiệu Chỉnh Sơn 3 Bước',
+    slug: 'hieu-chinh-son-3-buoc',
+    moTaNgan: 'Quy trình cắt - hoàn thiện - làm bóng, xử lý xước sâu và ố mờ.',
+    noiDung: '<p>Đo độ dày sơn trước khi cắt, đảm bảo an toàn cho lớp sơn gốc.</p>',
+    anh: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=1600&auto=format&fit=crop',
+    thoiGian: '1 - 2 ngày',
+    baoHanh: 'GTA Standard',
+    thuTu: 2,
+  },
+  {
+    slugDanhMuc: 've-sinh-noi-that',
+    tieuDe: 'Vệ Sinh Nội Thất Toàn Diện',
+    slug: 've-sinh-noi-that-toan-dien',
+    moTaNgan: 'Tháo ghế, giặt trần, hút bụi sâu, khử khuẩn bằng ozone.',
+    noiDung: '<p>Bao gồm giặt thảm, làm sạch khe gió, dưỡng da và khử mùi.</p>',
+    anh: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1600&auto=format&fit=crop',
+    thoiGian: '5 giờ',
+    baoHanh: 'GTA Standard',
+    thuTu: 1,
+  },
+  {
+    slugDanhMuc: 'dan-phim-ppf',
+    tieuDe: 'PPF Phần Đầu Xe',
+    slug: 'ppf-phan-dau-xe',
+    moTaNgan: 'Dán phim bảo vệ sơn cho capo, ba đờ sốc và gương — chống đá văng.',
+    noiDung: '<p>Phim trong suốt, tự lành vết xước nhẹ dưới nhiệt độ thường.</p>',
+    anh: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600&auto=format&fit=crop',
+    thoiGian: '1 ngày',
+    baoHanh: '5 năm',
+    thuTu: 1,
+  },
+];
+
+export const CAU_HINH_MAU = [
+  { khoa: 'lien_he_dien_thoai', giaTri: '090 123 4567', moTa: 'Số điện thoại hiện ở nút gọi' },
+  { khoa: 'lien_he_email', giaTri: 'ops@gtadetailing.vn', moTa: 'Email liên hệ' },
+  {
+    khoa: 'lien_he_dia_chi',
+    giaTri: '123 Detailing Lane, Center District, Phan Rang',
+    moTa: 'Địa chỉ hiện ở chân trang',
+  },
+];
