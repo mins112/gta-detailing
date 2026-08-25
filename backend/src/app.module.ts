@@ -4,6 +4,9 @@ import { TypeOrmModule, TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { DichVuModule } from './dich-vu/dich-vu.module';
 import { DatLichModule } from './dat-lich/dat-lich.module';
 import { CauHinhModule } from './cau-hinh/cau-hinh.module';
+import { NguoiDungModule } from './nguoi-dung/nguoi-dung.module';
+import { AuthModule } from './auth/auth.module';
+import { QuanTriModule } from './quan-tri/quan-tri.module';
 
 @Module({
   imports: [
@@ -27,6 +30,9 @@ import { CauHinhModule } from './cau-hinh/cau-hinh.module';
     DichVuModule,
     DatLichModule,
     CauHinhModule,
+    NguoiDungModule,
+    AuthModule,
+    QuanTriModule,
   ],
 })
 export class AppModule {}

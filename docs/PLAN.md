@@ -8,10 +8,11 @@ Dữ liệu bắt đầu trắng (không chuyển từ WordPress sang).
 | **0** | Khung dự án: Vite + Nest + Tailwind (bộ màu/chữ cũ) + ảnh + tài liệu | ✅ Xong |
 | **1** | Backend: 4 bảng + API công khai dịch vụ + dữ liệu mẫu | ⏳ |
 | **2** | Frontend: dựng lại y hệt khung + 5 trang khách | ⏳ |
-| **3** | Đặt lịch: modal + API lưu đơn | ⏳ |
+| **3** | Đặt lịch: modal + API lưu đơn | ✅ Xong |
+| **4** | Đăng nhập quản trị + đơn đặt lịch + quản lý danh mục/gói dịch vụ | ✅ Xong |
 
 ## Chưa làm ở đợt này (để đợt sau)
-Blog · Trang tìm kiếm · Trang quản trị · Đăng nhập · Tải ảnh lên · Đưa lên mạng.
+Blog · Trang tìm kiếm · Tải ảnh lên (hiện dán đường dẫn ảnh) · Đưa lên mạng.
 
 ## Đối chiếu trang WordPress cũ → trang mới
 

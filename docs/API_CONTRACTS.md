@@ -32,3 +32,31 @@ Trả về:
 { "id": 12, "thongBao": "Cảm ơn bạn! Chúng tôi sẽ gọi lại xác nhận trong vòng 15 phút." }
 ```
 Sai dữ liệu → mã 400 kèm `message` là danh sách lỗi bằng tiếng Việt.
+
+
+## Đăng nhập quản trị
+
+| Cách gọi | Đường dẫn | Ý nghĩa |
+|---|---|---|
+| POST | `/api/auth/dang-nhap` | Gửi `tenDangNhap` + `matKhau` → đặt cookie `gta_ve` (httpOnly) |
+| POST | `/api/auth/dang-xuat` | Xoá cookie |
+| GET | `/api/auth/toi` | Thông tin người đang đăng nhập |
+
+- Sai mật khẩu 5 lần trong 15 phút → khoá theo địa chỉ máy, trả mã 429.
+- Vé đăng nhập sống theo `JWT_TTL` trong `.env` (mặc định 7 ngày).
+
+## Khu quản trị — bắt buộc đăng nhập
+Chưa đăng nhập hoặc vé hết hạn đều trả mã **401**.
+
+| Cách gọi | Đường dẫn | Ý nghĩa |
+|---|---|---|
+| GET | `/api/quan-tri/dat-lich?trangThai=&tuKhoa=` | Danh sách đơn + thống kê theo trạng thái |
+| PATCH | `/api/quan-tri/dat-lich/:id` | Đổi `trangThai` (`moi`/`da_goi`/`hoan_thanh`/`huy`) |
+| DELETE | `/api/quan-tri/dat-lich/:id` | Xoá đơn |
+| GET · POST | `/api/quan-tri/danh-muc` | Danh sách (kèm `soDichVu`) · thêm mới |
+| PATCH · DELETE | `/api/quan-tri/danh-muc/:id` | Sửa · xoá (gói bên trong chỉ mất liên kết, không bị xoá) |
+| GET · POST | `/api/quan-tri/dich-vu` | Danh sách · thêm mới |
+| PATCH · DELETE | `/api/quan-tri/dich-vu/:id` | Sửa · xoá |
+
+> Không cần gửi `slug` — hệ thống tự tạo từ tiêu đề tiếng Việt ("Phủ Ceramic" → `phu-ceramic`)
+> và tự thêm đuôi `-2`, `-3` nếu trùng.

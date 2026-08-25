@@ -1,9 +1,13 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
+import cookieParser from 'cookie-parser';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+
+  // Đọc cookie chứa vé đăng nhập
+  app.use(cookieParser());
 
   // Mọi đường dẫn API đều bắt đầu bằng /api
   app.setGlobalPrefix('api');
