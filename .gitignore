@@ -15,3 +15,6 @@ build/
 npm-debug.log*
 .DS_Store
 coverage/
+
+# Ảnh người dùng tải lên
+backend/uploads/

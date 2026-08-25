@@ -52,7 +52,36 @@ async function goi<T>(duongDan: string, tuyChon: RequestInit = {}): Promise<T> {
   return ketQua as T;
 }
 
+/** Tải ảnh lên — gửi tệp chứ không phải JSON nên không dùng hàm goi() ở trên */
+async function taiAnh(tep: File) {
+  const duLieu = new FormData();
+  duLieu.append('tep', tep);
+
+  const res = await fetch('/api/quan-tri/anh', {
+    method: 'POST',
+    credentials: 'include',
+    body: duLieu,
+  });
+
+  if (res.status === 401) throw new LoiChuaDangNhap('Vui lòng đăng nhập');
+
+  const ketQua = await res.json().catch(() => null);
+  if (!res.ok) {
+    const loi = ketQua?.message;
+    throw new Error(Array.isArray(loi) ? loi.join('. ') : (loi ?? 'Tải ảnh thất bại'));
+  }
+  return ketQua as { duongDan: string; rong: number; cao: number; dungLuong: number };
+}
+
 export const apiQuanTri = {
+  // Ảnh
+  taiAnh,
+  xoaAnh: (duongDan: string) =>
+    goi<{ thongBao: string }>('/quan-tri/anh', {
+      method: 'DELETE',
+      body: JSON.stringify({ duongDan }),
+    }),
+
   // Đăng nhập
   dangNhap: (tenDangNhap: string, matKhau: string) =>
     goi<{ nguoiDung: NguoiDung }>('/auth/dang-nhap', {

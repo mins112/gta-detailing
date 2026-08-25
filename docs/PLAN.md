@@ -10,9 +10,10 @@ Dữ liệu bắt đầu trắng (không chuyển từ WordPress sang).
 | **2** | Frontend: dựng lại y hệt khung + 5 trang khách | ⏳ |
 | **3** | Đặt lịch: modal + API lưu đơn | ✅ Xong |
 | **4** | Đăng nhập quản trị + đơn đặt lịch + quản lý danh mục/gói dịch vụ | ✅ Xong |
+| **5** | Tải ảnh từ máy lên (tự nén, tự đổi WebP) | ✅ Xong |
 
 ## Chưa làm ở đợt này (để đợt sau)
-Blog · Trang tìm kiếm · Tải ảnh lên (hiện dán đường dẫn ảnh) · Đưa lên mạng.
+Blog · Trang tìm kiếm · Thư viện ảnh dùng chung · Đưa lên mạng.
 
 ## Đối chiếu trang WordPress cũ → trang mới
 

@@ -60,3 +60,20 @@ Chưa đăng nhập hoặc vé hết hạn đều trả mã **401**.
 
 > Không cần gửi `slug` — hệ thống tự tạo từ tiêu đề tiếng Việt ("Phủ Ceramic" → `phu-ceramic`)
 > và tự thêm đuôi `-2`, `-3` nếu trùng.
+
+
+## Tải ảnh (bắt buộc đăng nhập)
+
+| Cách gọi | Đường dẫn | Ý nghĩa |
+|---|---|---|
+| POST | `/api/quan-tri/anh` | Gửi tệp ở trường `tep` (dạng multipart) → trả `{ duongDan, rong, cao, dungLuong }` |
+| DELETE | `/api/quan-tri/anh` | Gửi `{ "duongDan": "/uploads/..." }` để xoá tệp |
+
+- Chỉ nhận **JPG · PNG · WebP**, tối đa **10 MB**.
+- Ảnh được thu về tối đa **1600px** chiều ngang và đổi sang **WebP** (chất lượng 82)
+  — ảnh 2,5 MB thường còn khoảng 300 KB.
+- Tên tệp đặt lại ngẫu nhiên, lưu theo tháng: `backend/uploads/2026-08/....webp`,
+  xem tại `/uploads/2026-08/....webp`.
+- Đường dẫn xoá bắt buộc nằm trong thư mục `uploads` — kiểu `../../.env` bị chặn.
+
+> Thư mục `backend/uploads/` **không** đưa lên git. Khi chuyển máy chủ phải copy thư mục này theo.

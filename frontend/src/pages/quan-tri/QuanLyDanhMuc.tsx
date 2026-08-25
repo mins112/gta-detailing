@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { apiQuanTri } from '../../lib/apiQuanTri';
 import type { DanhMuc } from '../../lib/api';
 import { ODanhDau, ODong, ONhieuDong, NutLuu } from '../../components/quan-tri/OForm';
+import OAnh from '../../components/quan-tri/OAnh';
 
 const RONG = { ten: '', moTa: '', anh: '', thoiGian: '', giaTu: '', thuTu: 0, hienThi: true };
 type Bieu = typeof RONG;
@@ -86,10 +87,11 @@ export default function QuanLyDanhMuc() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <ODong nhan="Tên danh mục" ten="ten" giaTri={bieu.ten} doi={doi('ten')} batBuoc goiY="Phủ Ceramic" />
-          <ODong nhan="Đường dẫn ảnh" ten="anh" giaTri={bieu.anh} doi={doi('anh')} goiY="https://..." />
           <ODong nhan="Thời gian" ten="thoiGian" giaTri={bieu.thoiGian} doi={doi('thoiGian')} goiY="2 giờ" />
           <ODong nhan="Giá từ" ten="giaTu" giaTri={bieu.giaTu} doi={doi('giaTu')} goiY="500,000 VND" />
         </div>
+
+        <OAnh nhan="Ảnh danh mục" giaTri={bieu.anh} doi={doi('anh')} />
 
         <ONhieuDong nhan="Mô tả" ten="moTa" giaTri={bieu.moTa} doi={doi('moTa')} />
 

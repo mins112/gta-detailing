@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { apiQuanTri } from '../../lib/apiQuanTri';
 import type { DanhMuc, DichVu } from '../../lib/api';
 import { ODanhDau, OChon, ODong, ONhieuDong, NutLuu } from '../../components/quan-tri/OForm';
+import OAnh from '../../components/quan-tri/OAnh';
 
 const RONG = {
   tieuDe: '', moTaNgan: '', noiDung: '', anh: '',
@@ -101,11 +102,12 @@ export default function QuanLyDichVu() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <ODong nhan="Tiêu đề" ten="tieuDe" giaTri={bieu.tieuDe} doi={doi('tieuDe')} batBuoc goiY="Ceramic Toàn Thân 5 Năm" />
           <OChon nhan="Danh mục" ten="danhMucId" giaTri={bieu.danhMucId} doi={doi('danhMucId')} luaChon={luaChonDanhMuc} />
-          <ODong nhan="Đường dẫn ảnh" ten="anh" giaTri={bieu.anh} doi={doi('anh')} goiY="https://..." />
           <ODong nhan="Thời gian" ten="thoiGian" giaTri={bieu.thoiGian} doi={doi('thoiGian')} />
           <ODong nhan="Bảo hành" ten="baoHanh" giaTri={bieu.baoHanh} doi={doi('baoHanh')} />
           <ODong nhan="Thứ tự" ten="thuTu" giaTri={String(bieu.thuTu)} doi={(v) => doi('thuTu')(Number(v) || 0)} />
         </div>
+
+        <OAnh nhan="Ảnh gói dịch vụ" giaTri={bieu.anh} doi={doi('anh')} />
 
         <ONhieuDong nhan="Mô tả ngắn (hiện ở thẻ danh sách)" ten="moTaNgan" giaTri={bieu.moTaNgan} doi={doi('moTaNgan')} />
         <ONhieuDong nhan="Nội dung chi tiết (cho phép thẻ HTML)" ten="noiDung" giaTri={bieu.noiDung} doi={doi('noiDung')} cao={160} />

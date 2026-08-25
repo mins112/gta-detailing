@@ -7,6 +7,7 @@ import { CauHinhModule } from './cau-hinh/cau-hinh.module';
 import { NguoiDungModule } from './nguoi-dung/nguoi-dung.module';
 import { AuthModule } from './auth/auth.module';
 import { QuanTriModule } from './quan-tri/quan-tri.module';
+import { AnhModule } from './anh/anh.module';
 
 @Module({
   imports: [
@@ -33,6 +34,7 @@ import { QuanTriModule } from './quan-tri/quan-tri.module';
     NguoiDungModule,
     AuthModule,
     QuanTriModule,
+    AnhModule,
   ],
 })
 export class AppModule {}
