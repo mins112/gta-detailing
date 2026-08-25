@@ -11,6 +11,35 @@ export interface DanhMuc {
   soDichVu?: number;
 }
 
+export interface LoaiXe {
+  id: number;
+  ten: string;
+  thuTu?: number;
+  hienThi?: boolean;
+}
+
+export interface GiaTheoLoaiXe {
+  loaiXeId: number;
+  gia: number | null;
+  loaiXe?: LoaiXe;
+}
+
+export interface CapAnhTruocSau {
+  id?: number;
+  anhTruoc: string;
+  anhSau: string;
+  moTa?: string | null;
+  thuTu?: number;
+}
+
+export interface VideoDichVu {
+  id?: number;
+  url: string;
+  thuTu?: number;
+  nenTang?: 'youtube' | 'tiktok' | null;
+  urlNhung?: string | null;
+}
+
 export interface DichVu {
   id: number;
   tieuDe: string;
@@ -21,10 +50,25 @@ export interface DichVu {
   thoiGian: string;
   baoHanh: string;
   danhMuc?: DanhMuc | null;
+  gia?: GiaTheoLoaiXe[];
+  anhTruocSau?: CapAnhTruocSau[];
+  video?: VideoDichVu[];
 }
 
 export interface DanhMucChiTiet extends DanhMuc {
   dichVus: DichVu[];
+}
+
+/** Bảng giá phẳng: cột = loại xe, hàng = dịch vụ */
+export interface BangGia {
+  loaiXe: LoaiXe[];
+  dichVu: {
+    id: number;
+    tieuDe: string;
+    slug: string;
+    moTaNgan: string | null;
+    gia: { loaiXeId: number; gia: number | null }[];
+  }[];
 }
 
 const GOC = '/api';
@@ -39,6 +83,7 @@ async function goi<T>(duongDan: string): Promise<T> {
 }
 
 export const api = {
+  bangGia: () => goi<BangGia>('/bang-gia'),
   dsDanhMuc: () => goi<DanhMuc[]>('/danh-muc'),
   chiTietDanhMuc: (slug: string) => goi<DanhMucChiTiet>(`/danh-muc/${slug}`),
   dsDichVu: (slugDanhMuc?: string) =>

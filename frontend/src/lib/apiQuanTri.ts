@@ -1,5 +1,5 @@
 /** Gọi các API cần đăng nhập. Vé đăng nhập nằm trong cookie nên luôn gửi kèm cookie. */
-import type { DanhMuc, DichVu } from './api';
+import type { DanhMuc, DichVu, LoaiXe } from './api';
 
 export type TrangThaiDon = 'moi' | 'da_goi' | 'hoan_thanh' | 'huy';
 
@@ -116,6 +116,15 @@ export const apiQuanTri = {
     goi<DanhMuc>(`/quan-tri/danh-muc/${id}`, { method: 'PATCH', body: JSON.stringify(duLieu) }),
   xoaDanhMuc: (id: number) =>
     goi<{ thongBao: string }>(`/quan-tri/danh-muc/${id}`, { method: 'DELETE' }),
+
+  // Loại xe (cột bảng giá)
+  dsLoaiXe: () => goi<LoaiXe[]>('/quan-tri/loai-xe'),
+  taoLoaiXe: (duLieu: Partial<LoaiXe>) =>
+    goi<LoaiXe>('/quan-tri/loai-xe', { method: 'POST', body: JSON.stringify(duLieu) }),
+  suaLoaiXe: (id: number, duLieu: Partial<LoaiXe>) =>
+    goi<LoaiXe>(`/quan-tri/loai-xe/${id}`, { method: 'PATCH', body: JSON.stringify(duLieu) }),
+  xoaLoaiXe: (id: number) =>
+    goi<{ thongBao: string }>(`/quan-tri/loai-xe/${id}`, { method: 'DELETE' }),
 
   // Gói dịch vụ
   dsDichVu: () => goi<DichVu[]>('/quan-tri/dich-vu'),

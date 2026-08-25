@@ -14,6 +14,7 @@ import DangNhap from './pages/quan-tri/DangNhap';
 import DonDatLich from './pages/quan-tri/DonDatLich';
 import QuanLyDanhMuc from './pages/quan-tri/QuanLyDanhMuc';
 import QuanLyDichVu from './pages/quan-tri/QuanLyDichVu';
+import QuanLyLoaiXe from './pages/quan-tri/QuanLyLoaiXe';
 
 /** Mỗi lần đổi trang thì cuộn lên đầu. */
 function CuonLenDau() {
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="/quan-tri/dang-nhap" element={<DangNhap />} />
           <Route path="/quan-tri" element={<BoCucQuanTri />}>
             <Route index element={<DonDatLich />} />
+            <Route path="loai-xe" element={<QuanLyLoaiXe />} />
             <Route path="danh-muc" element={<QuanLyDanhMuc />} />
             <Route path="dich-vu" element={<QuanLyDichVu />} />
           </Route>

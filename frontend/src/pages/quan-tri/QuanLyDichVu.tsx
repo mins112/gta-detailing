@@ -1,28 +1,34 @@
 import { useCallback, useEffect, useState } from 'react';
 import { apiQuanTri } from '../../lib/apiQuanTri';
-import type { DanhMuc, DichVu } from '../../lib/api';
-import { ODanhDau, OChon, ODong, ONhieuDong, NutLuu } from '../../components/quan-tri/OForm';
+import type { CapAnhTruocSau, DichVu, LoaiXe } from '../../lib/api';
+import { ODanhDau, ODong, ONhieuDong, NutLuu } from '../../components/quan-tri/OForm';
 import OAnh from '../../components/quan-tri/OAnh';
+import LuoiGia from '../../components/quan-tri/LuoiGia';
+import KhoTruocSau from '../../components/quan-tri/KhoTruocSau';
+import KhoVideo from '../../components/quan-tri/KhoVideo';
 
 const RONG = {
   tieuDe: '', moTaNgan: '', noiDung: '', anh: '',
-  danhMucId: '', thoiGian: 'Liên hệ', baoHanh: 'GTA Standard', thuTu: 0, hienThi: true,
+  thoiGian: 'Liên hệ', baoHanh: 'GTA Standard', thuTu: 0, hienThi: true,
 };
 type Bieu = typeof RONG;
 
 export default function QuanLyDichVu() {
   const [ds, setDs] = useState<DichVu[]>([]);
-  const [dsDanhMuc, setDsDanhMuc] = useState<DanhMuc[]>([]);
+  const [dsLoaiXe, setDsLoaiXe] = useState<LoaiXe[]>([]);
   const [dangSua, setDangSua] = useState<number | null>(null);
   const [bieu, setBieu] = useState<Bieu>(RONG);
+  const [giaK, setGiaK] = useState<Record<number, string>>({});
+  const [truocSau, setTruocSau] = useState<CapAnhTruocSau[]>([]);
+  const [videoUrls, setVideoUrls] = useState<string[]>([]);
   const [dangLuu, setDangLuu] = useState(false);
   const [loi, setLoi] = useState<string | null>(null);
 
   const nap = useCallback(async () => {
     try {
-      const [goi, danhMuc] = await Promise.all([apiQuanTri.dsDichVu(), apiQuanTri.dsDanhMuc()]);
+      const [goi, loaiXe] = await Promise.all([apiQuanTri.dsDichVu(), apiQuanTri.dsLoaiXe()]);
       setDs(goi);
-      setDsDanhMuc(danhMuc);
+      setDsLoaiXe(loaiXe);
     } catch (e) {
       setLoi((e as Error).message);
     }
@@ -35,6 +41,9 @@ export default function QuanLyDichVu() {
   const doi = (khoa: keyof Bieu) => (giaTri: string | number | boolean) =>
     setBieu((cu) => ({ ...cu, [khoa]: giaTri }));
 
+  const doiGia = (loaiXeId: number, v: string) =>
+    setGiaK((cu) => ({ ...cu, [loaiXeId]: v }));
+
   const batDauSua = (dv: DichVu) => {
     setDangSua(dv.id);
     setBieu({
@@ -42,25 +51,44 @@ export default function QuanLyDichVu() {
       moTaNgan: dv.moTaNgan ?? '',
       noiDung: dv.noiDung ?? '',
       anh: dv.anh ?? '',
-      danhMucId: dv.danhMuc ? String(dv.danhMuc.id) : '',
       thoiGian: dv.thoiGian,
       baoHanh: dv.baoHanh,
       thuTu: (dv as DichVu & { thuTu?: number }).thuTu ?? 0,
       hienThi: (dv as DichVu & { hienThi?: boolean }).hienThi ?? true,
     });
+    // Giá lưu bằng đồng, đổi về nghìn (K) để hiện trong ô nhập
+    const map: Record<number, string> = {};
+    for (const g of dv.gia ?? []) {
+      if (g.gia != null) map[g.loaiXeId] = String(g.gia / 1000);
+    }
+    setGiaK(map);
+    setTruocSau((dv.anhTruocSau ?? []).map((c) => ({
+      anhTruoc: c.anhTruoc, anhSau: c.anhSau, moTa: c.moTa ?? '',
+    })));
+    setVideoUrls((dv.video ?? []).map((v) => v.url));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const huy = () => {
     setDangSua(null);
     setBieu(RONG);
+    setGiaK({});
+    setTruocSau([]);
+    setVideoUrls([]);
   };
 
   const luu = async (e: React.FormEvent) => {
     e.preventDefault();
     setDangLuu(true);
     setLoi(null);
-    const duLieu = { ...bieu, danhMucId: bieu.danhMucId ? Number(bieu.danhMucId) : null };
+    // Đổi nghìn (K) → đồng; ô trống = null (Liên hệ)
+    const gia = dsLoaiXe.map((lx) => ({
+      loaiXeId: lx.id,
+      gia: giaK[lx.id] ? Number(giaK[lx.id]) * 1000 : null,
+    }));
+    const anhTruocSau = truocSau.filter((c) => c.anhTruoc && c.anhSau);
+    const video = videoUrls.filter((u) => u.trim()).map((url) => ({ url }));
+    const duLieu = { ...bieu, gia, anhTruocSau, video };
     try {
       if (dangSua) await apiQuanTri.suaDichVu(dangSua, duLieu);
       else await apiQuanTri.taoDichVu(duLieu);
@@ -83,10 +111,14 @@ export default function QuanLyDichVu() {
     }
   };
 
-  const luaChonDanhMuc = [
-    { giaTri: '', nhan: '— Không thuộc danh mục nào —' },
-    ...dsDanhMuc.map((dm) => ({ giaTri: String(dm.id), nhan: dm.ten })),
-  ];
+  /** Tóm tắt giá để hiện trong danh sách: "Sedan 110K · SUV 130K" */
+  const tomTatGia = (dv: DichVu) => {
+    const co = (dv.gia ?? []).filter((g) => g.gia != null);
+    if (co.length === 0) return 'Chưa có giá';
+    return co
+      .map((g) => `${g.loaiXe?.ten ?? '?'} ${(g.gia as number) / 1000}K`)
+      .join(' · ');
+  };
 
   return (
     <div>
@@ -100,14 +132,19 @@ export default function QuanLyDichVu() {
         {loi && <p className="text-neon-pink text-sm">{loi}</p>}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <ODong nhan="Tiêu đề" ten="tieuDe" giaTri={bieu.tieuDe} doi={doi('tieuDe')} batBuoc goiY="Ceramic Toàn Thân 5 Năm" />
-          <OChon nhan="Danh mục" ten="danhMucId" giaTri={bieu.danhMucId} doi={doi('danhMucId')} luaChon={luaChonDanhMuc} />
+          <ODong nhan="Tiêu đề" ten="tieuDe" giaTri={bieu.tieuDe} doi={doi('tieuDe')} batBuoc goiY="Rửa xe cơ bản" />
           <ODong nhan="Thời gian" ten="thoiGian" giaTri={bieu.thoiGian} doi={doi('thoiGian')} />
           <ODong nhan="Bảo hành" ten="baoHanh" giaTri={bieu.baoHanh} doi={doi('baoHanh')} />
           <ODong nhan="Thứ tự" ten="thuTu" giaTri={String(bieu.thuTu)} doi={(v) => doi('thuTu')(Number(v) || 0)} />
         </div>
 
+        <LuoiGia dsLoaiXe={dsLoaiXe} gia={giaK} doi={doiGia} />
+
         <OAnh nhan="Ảnh gói dịch vụ" giaTri={bieu.anh} doi={doi('anh')} />
+
+        <KhoTruocSau ds={truocSau} doi={setTruocSau} />
+
+        <KhoVideo ds={videoUrls} doi={setVideoUrls} />
 
         <ONhieuDong nhan="Mô tả ngắn (hiện ở thẻ danh sách)" ten="moTaNgan" giaTri={bieu.moTaNgan} doi={doi('moTaNgan')} />
         <ONhieuDong nhan="Nội dung chi tiết (cho phép thẻ HTML)" ten="noiDung" giaTri={bieu.noiDung} doi={doi('noiDung')} cao={160} />
@@ -134,9 +171,8 @@ export default function QuanLyDichVu() {
             {dv.anh && <img src={dv.anh} alt="" className="w-20 h-14 object-cover border border-white/10" />}
             <div className="flex-grow min-w-[200px]">
               <strong className="text-lg font-display uppercase text-white">{dv.tieuDe}</strong>
-              <p className="text-sm text-white/40 font-sans">
-                /{dv.slug} · {dv.danhMuc?.ten ?? 'Chưa có danh mục'} · {dv.thoiGian} · BH {dv.baoHanh}
-              </p>
+              <p className="text-sm text-white/40 font-sans">/{dv.slug} · {dv.thoiGian} · BH {dv.baoHanh}</p>
+              <p className="text-sm text-neon-pink/80 font-sans mt-1">{tomTatGia(dv)}</p>
             </div>
             <div className="flex gap-2">
               <button onClick={() => batDauSua(dv)} className="border border-white/20 px-4 py-2 text-sm hover:border-neon-pink hover:text-neon-pink transition-colors">

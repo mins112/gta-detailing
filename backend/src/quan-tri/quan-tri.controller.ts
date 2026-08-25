@@ -4,8 +4,10 @@ import {
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { QuanTriNoiDungService } from './quan-tri-noi-dung.service';
 import { QuanTriDatLichService } from './quan-tri-dat-lich.service';
+import { QuanTriLoaiXeService } from './quan-tri-loai-xe.service';
 import { SuaDanhMucDto, TaoDanhMucDto } from './dto/danh-muc.dto';
 import { SuaDichVuDto, TaoDichVuDto } from './dto/dich-vu.dto';
+import { SuaLoaiXeDto, TaoLoaiXeDto } from './dto/loai-xe.dto';
 import { LocDatLichDto, SuaTrangThaiDto } from './dto/dat-lich-quan-tri.dto';
 
 /** Mọi đường dẫn dưới đây đều phải đăng nhập mới vào được */
@@ -15,6 +17,7 @@ export class QuanTriController {
   constructor(
     private readonly noiDung: QuanTriNoiDungService,
     private readonly datLich: QuanTriDatLichService,
+    private readonly loaiXe: QuanTriLoaiXeService,
   ) {}
 
   // ---------- Đơn đặt lịch ----------
@@ -54,6 +57,28 @@ export class QuanTriController {
   @Delete('danh-muc/:id')
   xoaDanhMuc(@Param('id', ParseIntPipe) id: number) {
     return this.noiDung.xoaDanhMuc(id);
+  }
+
+  // ---------- Loại xe (cột bảng giá) ----------
+
+  @Get('loai-xe')
+  dsLoaiXe() {
+    return this.loaiXe.ds();
+  }
+
+  @Post('loai-xe')
+  taoLoaiXe(@Body() dto: TaoLoaiXeDto) {
+    return this.loaiXe.tao(dto);
+  }
+
+  @Patch('loai-xe/:id')
+  suaLoaiXe(@Param('id', ParseIntPipe) id: number, @Body() dto: SuaLoaiXeDto) {
+    return this.loaiXe.sua(id, dto);
+  }
+
+  @Delete('loai-xe/:id')
+  xoaLoaiXe(@Param('id', ParseIntPipe) id: number) {
+    return this.loaiXe.xoa(id);
   }
 
   // ---------- Gói dịch vụ ----------

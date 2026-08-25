@@ -1,8 +1,11 @@
 import {
-  Column, CreateDateColumn, Entity, JoinColumn, ManyToOne,
+  Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, OneToMany,
   PrimaryGeneratedColumn, UpdateDateColumn,
 } from 'typeorm';
 import { DanhMucDichVu } from './danh-muc.entity';
+import { GiaDichVu } from './gia-dich-vu.entity';
+import { AnhTruocSau } from './anh-truoc-sau.entity';
+import { VideoDichVu } from './video-dich-vu.entity';
 
 /** Gói dịch vụ — thay cho post type `car_service` của WordPress */
 @Entity('dich_vu')
@@ -48,6 +51,18 @@ export class DichVu {
 
   @Column({ default: true })
   hienThi: boolean;
+
+  /** Giá theo từng loại xe (Sedan/SUV/MVP...) */
+  @OneToMany(() => GiaDichVu, (g) => g.dichVu, { cascade: true })
+  gia: GiaDichVu[];
+
+  /** Các cặp ảnh trước — sau */
+  @OneToMany(() => AnhTruocSau, (a) => a.dichVu, { cascade: true })
+  anhTruocSau: AnhTruocSau[];
+
+  /** Video giới thiệu (YouTube/TikTok) */
+  @OneToMany(() => VideoDichVu, (v) => v.dichVu, { cascade: true })
+  video: VideoDichVu[];
 
   @CreateDateColumn()
   taoLuc: Date;

@@ -3,7 +3,7 @@ import { usePhien } from '../lib/PhienDangNhap';
 
 const MUC = [
   { nhan: 'Đơn đặt lịch', duongDan: '/quan-tri' },
-  { nhan: 'Danh mục', duongDan: '/quan-tri/danh-muc' },
+  { nhan: 'Loại xe', duongDan: '/quan-tri/loai-xe' },
   { nhan: 'Gói dịch vụ', duongDan: '/quan-tri/dich-vu' },
 ];
 

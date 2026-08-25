@@ -3,11 +3,11 @@ import { api } from '../lib/api';
 import { useDuLieu } from '../lib/useDuLieu';
 import { useHieuUngCuon } from '../lib/hieuUngCuon';
 import { TRANG_CHU } from '../config/noi-dung';
-import TheDanhMuc from '../components/TheDanhMuc';
+import BangGiaDichVu from '../components/BangGiaDichVu';
 import type { NgucanhTrang } from '../layout/BoCuc';
 
 export default function TrangChu() {
-  const { duLieu: dsDanhMuc, dangTai } = useDuLieu(() => api.dsDanhMuc());
+  const { duLieu: bangGia, dangTai } = useDuLieu(() => api.bangGia());
   useHieuUngCuon([dangTai]);
   useOutletContext<NgucanhTrang>();
 
@@ -31,16 +31,19 @@ export default function TrangChu() {
 
       {/* Dịch vụ */}
       <section className="content-section bg-asphalt/10">
-        <h2 className="text-3xl lg:text-4xl font-display mb-12 uppercase">Dịch Vụ Của Chúng Tôi</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {dangTai && <p className="text-white/50 col-span-full">Đang tải dịch vụ...</p>}
-          {!dangTai && dsDanhMuc?.length === 0 && (
-            <p className="text-white/50 col-span-full">Chưa có danh mục dịch vụ nào.</p>
-          )}
-          {dsDanhMuc?.map((dm) => (
-            <TheDanhMuc key={dm.id} danhMuc={dm} />
-          ))}
-        </div>
+        <h2 className="text-3xl lg:text-4xl font-display mb-4 uppercase">Bảng Giá Dịch Vụ</h2>
+        <p className="text-white/50 font-sans mb-10 max-w-2xl">
+          Báo giá theo từng loại xe. Bấm vào tên dịch vụ để xem chi tiết quy trình.
+        </p>
+        {dangTai && <p className="text-white/50">Đang tải bảng giá...</p>}
+        {!dangTai && bangGia && <BangGiaDichVu bangGia={bangGia} />}
+        <Link
+          to="/dich-vu"
+          className="inline-flex items-center gap-4 mt-8 text-neon-pink font-display font-bold uppercase group tracking-widest cursor-pointer w-fit"
+        >
+          Xem tất cả dịch vụ
+          <div className="w-12 h-0.5 bg-neon-pink group-hover:w-20 transition-all" />
+        </Link>
       </section>
 
       {/* Sứ mệnh */}

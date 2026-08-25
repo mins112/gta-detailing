@@ -4,6 +4,7 @@ import { useDuLieu } from '../lib/useDuLieu';
 import { useHieuUngCuon } from '../lib/hieuUngCuon';
 import { ANH_MAC_DINH } from '../config/noi-dung';
 import { IconArrowLeft, IconCalendar, IconTag } from '../components/Icons';
+import KhoiMedia from '../components/KhoiMedia';
 import type { NgucanhTrang } from '../layout/BoCuc';
 
 /** Chi tiết một gói dịch vụ — từ single-car_service.php */
@@ -84,6 +85,9 @@ export default function TrangChiTietDichVu() {
           </div>
         </div>
 
+        {/* Ảnh trước/sau + video */}
+        <KhoiMedia anhTruocSau={dichVu.anhTruocSau} video={dichVu.video} />
+
         {/* Khối thông tin + đặt lịch */}
         <div className="w-full">
           <div className="p-8 sharp-border bg-asphalt/20 sticky top-32 border-white/10 border hover:border-neon-pink transition-colors group">
@@ -92,7 +96,6 @@ export default function TrangChiTietDichVu() {
             </h3>
             <ul className="space-y-4 mb-8">
               {[
-                ['Danh mục', tenDanhMuc],
                 ['Thời gian', dichVu.thoiGian],
                 ['Bảo hành', dichVu.baoHanh],
               ].map(([nhan, giaTri]) => (
@@ -104,6 +107,26 @@ export default function TrangChiTietDichVu() {
                 </li>
               ))}
             </ul>
+
+            {dichVu.gia && dichVu.gia.length > 0 && (
+              <div className="mb-8">
+                <span className="text-white/50 text-sm uppercase font-display tracking-widest block mb-4">
+                  Bảng giá theo loại xe
+                </span>
+                <ul className="space-y-3">
+                  {dichVu.gia.map((g) => (
+                    <li key={g.loaiXeId} className="flex items-center justify-between border-b border-white/5 pb-3">
+                      <span className="text-white/70 text-sm uppercase font-display tracking-widest">
+                        {g.loaiXe?.ten ?? 'Loại xe'}
+                      </span>
+                      <span className="text-neon-pink font-bold text-sm">
+                        {g.gia == null ? 'Liên hệ' : `${(g.gia / 1000).toLocaleString('vi-VN')}K`}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <button
               onClick={() => moDatLich(dichVu.id)}

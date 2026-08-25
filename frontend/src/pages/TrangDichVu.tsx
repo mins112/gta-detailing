@@ -2,10 +2,10 @@ import { api } from '../lib/api';
 import { useDuLieu } from '../lib/useDuLieu';
 import { useHieuUngCuon } from '../lib/hieuUngCuon';
 import { QUY_TRINH } from '../config/noi-dung';
-import TheDanhMuc from '../components/TheDanhMuc';
+import BangGiaDichVu from '../components/BangGiaDichVu';
 
 export default function TrangDichVu() {
-  const { duLieu: dsDanhMuc, dangTai } = useDuLieu(() => api.dsDanhMuc());
+  const { duLieu: bangGia, dangTai } = useDuLieu(() => api.bangGia());
   useHieuUngCuon([dangTai]);
 
   return (
@@ -18,22 +18,16 @@ export default function TrangDichVu() {
           TẤT CẢ <br /> DỊCH VỤ.
         </h2>
         <p className="text-xl text-white/50 max-w-2xl leading-relaxed font-sans">
-          Danh sách toàn bộ các gói dịch vụ chăm sóc và bảo vệ xe chuyên nghiệp tại GTA Detailing.
+          Bảng giá chăm sóc và bảo vệ xe chuyên nghiệp tại GTA Detailing — theo từng loại xe.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
-        {dangTai && <p className="text-white/50 col-span-full">Đang tải dịch vụ...</p>}
-        {!dangTai && dsDanhMuc?.length === 0 && (
-          <div className="col-span-full">
-            <p className="text-white/50 font-sans italic text-lg">
-              Hiện chưa có danh mục dịch vụ nào.
-            </p>
-          </div>
-        )}
-        {dsDanhMuc?.map((dm) => (
-          <TheDanhMuc key={dm.id} danhMuc={dm} />
-        ))}
+      <div className="mb-24">
+        {dangTai && <p className="text-white/50">Đang tải bảng giá...</p>}
+        {!dangTai && bangGia && <BangGiaDichVu bangGia={bangGia} />}
+        <p className="text-white/40 text-sm font-sans mt-4 italic">
+          * Giá tham khảo, có thể thay đổi theo tình trạng thực tế của xe. Bấm vào tên dịch vụ để xem chi tiết.
+        </p>
       </div>
 
       {/* Quy trình chuẩn */}

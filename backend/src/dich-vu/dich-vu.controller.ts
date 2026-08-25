@@ -5,6 +5,11 @@ import { DichVuService } from './dich-vu.service';
 export class DichVuController {
   constructor(private readonly dichVuService: DichVuService) {}
 
+  @Get('bang-gia')
+  bangGia() {
+    return this.dichVuService.bangGia();
+  }
+
   @Get('danh-muc')
   dsDanhMuc() {
     return this.dichVuService.dsDanhMuc();
